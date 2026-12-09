@@ -58,6 +58,6 @@
       'Project details:\n' + data.get('message') + '\n\nThank you.'
     );
     document.getElementById('form-status').textContent = 'Your email application should open with the enquiry prepared. Please review and send it there.';
-    window.location.href = 'mailto:Tommygurajena@yahoo.com?subject=' + subject + '&body=' + body;
+    window.location.href = 'mailto:Tommygurajena@gmail.com?subject=' + subject + '&body=' + body;
   });
 })();
