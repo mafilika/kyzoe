@@ -291,40 +291,5 @@ loading="lazy">
   <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" aria-label="Close image">×</button><img src="" alt=""><p></p></div>
   <script src="script.js"></script>
   
-document.getElementById("enquiry-form").addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  
-  const whatsappNumber = "27719476699";
-
-  const form = new FormData(this);
-
-  const name = form.get("name");
-  const phone = form.get("phone");
-  const email = form.get("email") || "Not provided";
-  const service = form.get("service");
-  const message = form.get("message");
-
-  const whatsappMessage =
-`NEW PROJECT ENQUIRY
-
-Full Name: ${name}
-Phone Number: ${phone}
-Email Address: ${email}
-
-Service Required: ${service}
-
-Project Description:
-${message}
-
-Submitted via the website.`;
-
-  const whatsappURL =
-    "https://wa.me/" + whatsappNumber +
-    "?text=" + encodeURIComponent(whatsappMessage);
-
-  window.open(whatsappURL, "_blank");
-});
-  
 </body>
 </html>
