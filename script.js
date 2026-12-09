@@ -44,20 +44,35 @@
   lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); });
 
-  document.getElementById('enquiry-form').addEventListener('submit', event => {
+  
+const enquiryForm = document.getElementById("enquiry-form");
+
+if (enquiryForm) {
+  enquiryForm.addEventListener("submit", function (event) {
     event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const subject = encodeURIComponent('Website enquiry — ' + data.get('service'));
-    const body = encodeURIComponent(
-      'Hello Kyzoe Holdings,\n\nI would like to enquire about a project.\n\n' +
-      'Name: ' + data.get('name') + '\n' +
-      'Phone: ' + data.get('phone') + '\n' +
-      'Email: ' + (data.get('email') || 'Not provided') + '\n' +
-      'Service: ' + data.get('service') + '\n\n' +
-      'Project details:\n' + data.get('message') + '\n\nThank you.'
-    );
-    document.getElementById('form-status').textContent = 'Your email application should open with the enquiry prepared. Please review and send it there.';
-    window.location.href = 'mailto:Tommygurajena@yahoo.com?subject=' + subject + '&body=' + body;
-  });
-})();
+    event.stopImmediatePropagation();
+
+    if (!this.reportValidity()) return;
+
+    const data = new FormData(this);
+
+    const whatsappNumber = "27719476699";
+
+    const message = `NEW PROJECT ENQUIRY
+
+Full Name: ${data.get("name")}
+Phone Number: ${data.get("phone")}
+Email: ${data.get("email") || "Not provided"}
+
+Service Required: ${data.get("service")}
+
+Project Description:
+${data.get("message")}`;
+
+    const whatsappURL =
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    window.location.href = whatsappURL;
+  }, true);
+                                             }
+    
